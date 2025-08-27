@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      margin: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    .filter {
+      margin-bottom: 20px;
+    }
+    select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      margin-left: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fdfdfd;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      font-weight: 500;
+      font-size: 16px;
+      color: #444;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      background: #f8f9ff;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🛍️ Product List</h1>
+  
+  <div class="filter">
+    <label for="category">Filter by Category:</label>
+    <select id="category">
+      <option value="All">All</option>
+      <option value="Shoes">Shoes</option>
+      <option value="Clothing">Clothing</option>
+      <option value="Electronics">Electronics</option>
+    </select>
+  </div>
+
+  <div class="grid" id="product-list">
+    <div class="card" data-category="Shoes">Nike Running Shoes</div>
+    <div class="card" data-category="Shoes">Adidas Sneakers</div>
+    <div class="card" data-category="Clothing">Polo T-Shirt</div>
+    <div class="card" data-category="Clothing">Formal Shirt</div>
+    <div class="card" data-category="Electronics">Smartphone</div>
+    <div class="card" data-category="Electronics">Smartwatch</div>
+  </div>
+</div>
+
+<script>
+  const categorySelect = document.getElementById("category");
+  const products = document.querySelectorAll(".card");
+
+  categorySelect.addEventListener("change", (e) => {
+    const value = e.target.value;
+    products.forEach(product => {
+      if (value === "All" || product.dataset.category === value) {
+        product.style.display = "block";
+      } else {
+        product.style.display = "none";
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
